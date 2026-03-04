@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qr-generator"
+version = "1.0.0"
+description = "Generate QR codes from spreadsheet links"
+requires-python = ">=3.10"
+dependencies = [
+    "qrcode==8.2",
+    "pandas==2.3.3",
+    "openpyxl==3.1.5",
+    "pillow==12.1.1",
+]
+
+[project.scripts]
+qr-generator = "qr_generator.qr_generator:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
