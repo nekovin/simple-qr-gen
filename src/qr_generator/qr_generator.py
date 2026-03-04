@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 import pandas as pd
 import qrcode
 
-from config import INPUT_DATA_DIR, OUTPUT_DATA_DIR
+from qr_generator.config import INPUT_DATA_DIR, OUTPUT_DATA_DIR
 
 SUPPORTED_EXTENSIONS = {".xlsx", ".csv"}
 
@@ -51,6 +51,7 @@ def main():
         raise ValueError(f"input file missing required 'link' column")
 
     OUTPUT_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    df["qr-code"] = ""
 
     for i, row in df.iterrows():
         link = row["link"]
